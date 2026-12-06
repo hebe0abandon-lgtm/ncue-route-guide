@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>國立彰化師範大學 校內路線百科 | NCUE Campus Route</title>
+  <title>國立彰化師範大學 校內路線百科 | NCUE Directory Route Guide</title>
   <style>
     :root {
-      --bg: #f6f8fa;
+      --bg: #f4f7fb;
       --card: #ffffff;
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
@@ -14,33 +14,72 @@
       --muted: #6b7280;
       --border: #d1d5db;
       --accent-bg: #eff6ff;
+      --access-bg: #ecfdf5;
+      --access-border: #a7f3d0;
+      --access-text: #065f46;
+      --landmark-bg: #fffbeb;
+      --landmark-text: #92400e;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 24px 16px;
+      padding: 24px 16px 48px;
       font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .container {
-      max-width: 680px;
+      max-width: 760px;
       margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
     header h1 {
       margin: 0 0 4px;
-      font-size: 1.6rem;
+      font-size: 1.55rem;
     }
 
     header p {
-      margin: 0 0 20px;
+      margin: 0;
       color: var(--muted);
       font-size: 0.95rem;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
     }
 
     .search-box {
@@ -56,6 +95,7 @@
       border: 2px solid var(--border);
       border-radius: 10px;
       outline: none;
+      background: var(--card);
     }
 
     .search-box input:focus {
@@ -63,7 +103,7 @@
     }
 
     .search-box button {
-      padding: 12px 20px;
+      padding: 12px 22px;
       font-size: 1rem;
       font-weight: 600;
       color: #fff;
@@ -92,7 +132,7 @@
 
     .chip {
       padding: 6px 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -109,167 +149,328 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .badge {
       display: inline-block;
       padding: 4px 10px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--primary);
       background: var(--accent-bg);
       border-radius: 6px;
-      margin-bottom: 10px;
+    }
+
+    .badge-landmark {
+      color: var(--landmark-text);
+      background: var(--landmark-bg);
     }
 
     .building-zh {
       margin: 0;
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 700;
     }
 
     .building-en {
-      margin: 2px 0 16px;
-      font-size: 1rem;
+      margin: 2px 0 6px;
+      font-size: 1.05rem;
       color: var(--muted);
     }
 
-    .info-row {
-      padding: 12px 0;
-      border-top: 1px solid #eef0f3;
+    .aliases {
+      margin: 0 0 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .info-box {
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      margin-top: 12px;
+    }
+
+    .info-box.access {
+      background: var(--access-bg);
+      border-color: var(--access-border);
     }
 
     .info-label {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .info-box.access .info-label {
+      color: var(--access-text);
+    }
+
+    .en-text {
+      color: #4b5563;
+      margin-top: 6px;
     }
 
     .empty {
       color: var(--muted);
       text-align: center;
-      padding: 24px 0;
+      padding: 28px 12px;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>彰師大校內路線百科</h1>
-      <p>NCUE Campus Route &amp; Accessibility Guide</p>
+      <div>
+        <h1>彰師大校內路線百科</h1>
+        <p>NCUE Directory Route Guide（進德校區 Jinde Campus）</p>
+      </div>
+      <div class="lang-switch" aria-label="語言切換">
+        <button class="lang-btn active" type="button" data-lang="both">雙語</button>
+        <button class="lang-btn" type="button" data-lang="zh">中文</button>
+        <button class="lang-btn" type="button" data-lang="en">English</button>
+      </div>
     </header>
 
     <div class="search-box">
-      <input id="codeInput" type="text" placeholder="輸入教室代碼或建築暱稱（例如：文B201、10312、白沙大樓）" />
+      <input id="codeInput" type="text" placeholder="輸入教室代碼或建築暱稱（如：文B201、10312、T101、總圖）" />
       <button id="searchBtn" type="button">查詢</button>
     </div>
 
     <div class="examples">
-      <span>範例快速點選：</span>
+      <span>快速點選：</span>
       <button class="chip" type="button" data-code="文B201">文B201</button>
-      <button class="chip" type="button" data-code="10312">10312（白沙大樓）</button>
-      <button class="chip" type="button" data-code="T102">T102（教學大樓）</button>
-      <button class="chip" type="button" data-code="32205">32205（經世館）</button>
+      <button class="chip" type="button" data-code="白沙大樓">白沙大樓</button>
+      <button class="chip" type="button" data-code="學生活動中心">學生活動中心</button>
+      <button class="chip" type="button" data-code="體育館">體育館</button>
+      <button class="chip" type="button" data-code="語文中心">語文中心</button>
+      <button class="chip" type="button" data-code="英語系館">擷英館／英語系館</button>
+      <button class="chip" type="button" data-code="圖書館">圖書館</button>
+      <button class="chip" type="button" data-code="教學大樓">教學大樓</button>
     </div>
 
     <main id="resultArea" class="result-card">
-      <div class="empty">請輸入教室代碼或點選上方範例開始查詢。</div>
+      <div class="empty">請輸入教室代碼、建築名稱，或點擊上方按鈕開始查詢。</div>
     </main>
   </div>
 
   <script>
     const ROUTE_DATA = [
       {
-        keywords: ["文B201", "文學院", "白沙東側"],
-        campusZh: "進德校區",
-        campusEn: "Jinde Campus",
-        buildingZh: "白沙大樓（文學院／東側棟）",
-        buildingEn: "Baisha Building (College of Liberal Arts / East Wing)",
-        floorZh: "B2 樓（地下二樓）",
-        floorEn: "Basement 2 (B2)",
-        routeZh: "由進德校區正門進入後直行至白沙大樓中庭，經無障礙坡道進入一樓大廳，搭乘東側電梯下至 B2 樓，出電梯依指標前往 201 室。",
-        routeEn: "Enter from the Jinde Campus Main Gate, go straight to Baisha Building atrium, use the accessible ramp into 1F lobby, take the East Elevator down to B2, and follow signs to Room 201."
-      },
-      {
-        keywords: ["10312", "10", "白沙大樓", "白沙"],
+        id: "baisha",
+        keywords: ["白沙大樓", "白沙", "行政大樓", "MAIN ADMINISTRATIVE BUILDING", "文B201", "臺文B", "政研A"],
+        prefixes: ["10"],
+        aliasNote: "行政大樓／代碼 10***（如 10312）、文B201、臺文B、政研A",
         campusZh: "進德校區",
         campusEn: "Jinde Campus",
         buildingZh: "白沙大樓",
-        buildingEn: "Baisha Building",
-        floorZh: "3 樓（第 12 號教室）",
-        floorEn: "3rd Floor (Room 12)",
-        routeZh: "從進德校區正門沿平坦人行道直行至白沙大樓正門坡道，進入一樓大廳後搭乘中央無障礙電梯至 3 樓即可抵達。",
-        routeEn: "Walk along the flat sidewalk from the Main Gate to the Baisha Building ramp, enter the 1F lobby, and take the central accessible elevator to 3F."
+        buildingEn: "Baisha Building (Main Administrative Building)",
+        landmarkZh: "進德校門、椰林大道尾端",
+        landmarkEn: "Jinde Main Gate, end of Palm Boulevard",
+        routeZh: "校門口直走即可抵達。",
+        routeEn: "Walk straight from the main gate to reach Baisha Building.",
+        accessZh: "階梯前設有無障礙坡道；1F 有坡道、電梯通 B1–4F、無障礙廁所在西側 1/3/4F、館前 2 處無障礙車位（東／西側互通與 B1 教室電梯動線待補）。",
+        accessEn: "Use the accessible ramp in front of the stairs; 1F ramp, elevator B1–4F, accessible restrooms on West Wing 1F/3F/4F, 2 accessible parking spaces in front."
       },
       {
-        keywords: ["T102", "T", "教學大樓"],
+        id: "activity",
+        keywords: ["學生活動中心", "活動中心", "綜合活動中心", "綜合中心", "202", "205", "307", "412"],
+        prefixes: [],
+        aliasNote: "綜合活動中心／代碼 202、205、307、412（3 碼樓層房號）",
         campusZh: "進德校區",
         campusEn: "Jinde Campus",
-        buildingZh: "教學大樓",
-        buildingEn: "Teaching Building",
-        floorZh: "1 樓（T102 教室）",
-        floorEn: "1st Floor (Room T102)",
-        routeZh: "由進德校區正門左側人行道直行約 2 分鐘，經無障礙斜坡進入教學大樓一樓走廊，全程免搭電梯即可直達 T102。",
-        routeEn: "From the Main Gate, take the left sidewalk for about 2 minutes, enter via the accessible ramp to 1F corridor, and reach T102 with step-free access."
+        buildingZh: "學生活動中心",
+        buildingEn: "Student Activity Center",
+        landmarkZh: "白沙大樓川廊",
+        landmarkEn: "Baisha Building breezeway",
+        routeZh: "校門口直走，穿過白沙大樓後左轉。",
+        routeEn: "Walk straight from the main gate, pass through Baisha Building, and turn left.",
+        accessZh: "須走白沙大樓階梯前無障礙坡道通行；館內 1F 有坡道與無障礙廁所、電梯通 1–4F、館前 1 處無障礙車位。",
+        accessEn: "Take the ramp in front of Baisha Building's stairs; 1F ramp & accessible restroom, elevator 1F–4F, 1 accessible parking space in front."
       },
       {
-        keywords: ["32205", "32", "經世館"],
-        campusZh: "寶山校區",
-        campusEn: "Baoshan Campus",
-        buildingZh: "經世館",
-        buildingEn: "Jingshi Hall",
-        floorZh: "2 樓（第 05 號教室）",
-        floorEn: "2nd Floor (Room 05)",
-        routeZh: "抵達寶山校區後沿無障礙人行道前往經世館一樓大門，經入口斜坡進入後搭乘無障礙電梯上 2 樓。",
-        routeEn: "At Baoshan Campus, follow the accessible walkway to Jingshi Hall 1F entrance ramp, then take the accessible elevator to 2F."
+        id: "gym",
+        keywords: ["體育館", "運動館"],
+        prefixes: ["88"],
+        aliasNote: "代碼 88***",
+        campusZh: "進德校區",
+        campusEn: "Jinde Campus",
+        buildingZh: "體育館",
+        buildingEn: "Gymnasium",
+        landmarkZh: "白沙大樓川廊、學生活動中心、右邊小路",
+        landmarkEn: "Baisha Building breezeway, Student Activity Center, small path on the right",
+        routeZh: "校門口直走，穿過白沙大樓後左轉，看到學生活動中心後往右邊小路走到底，右轉即在右手邊。",
+        routeEn: "Walk straight from the main gate, pass through Baisha Building, and turn left; turn onto the small path to the right of the Student Activity Center, walk to the end, and turn right (on your right).",
+        accessZh: "須走白沙大樓階梯前無障礙坡道，注意體育館前段右邊小路有斜坡；館內 1F 有坡道、電梯通 B1–2F、無障礙廁所在 B1 與 1F。",
+        accessEn: "Take the Baisha ramp; watch for the slope along the path before the Gymnasium. 1F ramp, elevator B1–2F, accessible restrooms at B1 & 1F."
+      },
+      {
+        id: "language",
+        keywords: ["語文中心", "語言中心", "學士街108號", "ㄚ潭豆花"],
+        prefixes: [],
+        aliasNote: "語言中心／學士街 108 號（No. 108, Xueshi St.）",
+        campusZh: "進德校區（校外路段）",
+        campusEn: "Jinde Campus (Off-campus)",
+        buildingZh: "語文中心",
+        buildingEn: "NCUE Language Center",
+        landmarkZh: "進德路校門外、ㄚ潭豆花",
+        landmarkEn: "Outside Jinde Rd. Gate, A-Tan Tofu Pudding (ㄚ潭豆花)",
+        routeZh: "出校門面對進德路左轉，看到「ㄚ潭豆花」右轉，即在左手邊（學士街 108 號）。",
+        routeEn: "Exit the main gate facing Jinde Rd. and turn left; turn right at A-Tan Tofu Pudding (ㄚ潭豆花), and the center is on your left (No. 108, Xueshi St.).",
+        accessZh: "校外路段，請留意進德路人行道與學士街路口高低差（館內坡道、電梯與無障礙廁所待補）。",
+        accessEn: "Off-campus route; watch for curb/sidewalk transitions along Jinde Rd. and Xueshi St. (indoor facilities TBD)."
+      },
+      {
+        id: "english",
+        keywords: ["擷英館", "英語系館", "英語系"],
+        prefixes: ["13"],
+        aliasNote: "英語系館／代碼 13***",
+        campusZh: "進德校區",
+        campusEn: "Jinde Campus",
+        buildingZh: "擷英館／英語系館",
+        buildingEn: "Jieying Building / Dept. of English",
+        landmarkZh: "白沙大樓、孔子像",
+        landmarkEn: "Baisha Building, Statue of Confucius",
+        routeZh: "校門口直走，過白沙大樓後，看到孔子像右轉。",
+        routeEn: "Walk straight from the main gate, pass Baisha Building, and turn right at the Statue of Confucius.",
+        accessZh: "建物地勢平坦可直通室內，1F 有無障礙廁所、電梯通 1–2F、館前 1 處無障礙車位。",
+        accessEn: "Level entrance directly into the building; 1F accessible restroom, elevator 1F–2F, 1 accessible parking space in front."
+      },
+      {
+        id: "library",
+        keywords: ["圖書館", "圖資大樓", "總圖"],
+        prefixes: ["55"],
+        aliasNote: "總圖、圖資大樓／代碼 55***",
+        campusZh: "進德校區",
+        campusEn: "Jinde Campus",
+        buildingZh: "圖書館／圖資大樓",
+        buildingEn: "Library (Library and Information Building)",
+        landmarkZh: "白沙大樓、孔子像",
+        landmarkEn: "Baisha Building, Statue of Confucius",
+        routeZh: "校門口直走，過白沙大樓後往右走，經過孔子像後繼續直走即達。",
+        routeEn: "Walk straight from the main gate, pass Baisha Building, head right, and continue straight past the Statue of Confucius.",
+        accessZh: "1F 有坡道、無障礙廁所在 1F 與 5F、館前 1 處車位；可請館員協助搭電梯通 B1–5F（提醒：5F 電腦教室入口位於 B1）。",
+        accessEn: "1F ramp, accessible restrooms on 1F & 5F; ask library staff for elevator access (B1–5F; note: 5F computer lab access is via B1)."
+      },
+      {
+        id: "teaching",
+        keywords: ["教學大樓", "博學樓", "T大", "T-BUILDING", "TB01", "T101", "T102"],
+        prefixes: ["T"],
+        aliasNote: "T 大、博學樓／代碼 T***（如 T101、TB01）",
+        campusZh: "進德校區",
+        campusEn: "Jinde Campus",
+        buildingZh: "教學大樓／博學樓",
+        buildingEn: "Instructional Building / Boxue Building",
+        landmarkZh: "白沙大樓、孔子像前路口",
+        landmarkEn: "Baisha Building, intersection before the Statue of Confucius",
+        routeZh: "校門口直走，過白沙大樓後、在孔子像之前的路口直接右轉再直走。",
+        routeEn: "Walk straight from the main gate, pass Baisha Building, turn right at the intersection before the Statue of Confucius, and walk straight ahead.",
+        accessZh: "1F 有坡道、電梯與無障礙廁所通 B1–6F、館前 1 處無障礙車位。",
+        accessEn: "1F ramp, elevator and accessible restrooms on B1–6F, 1 accessible parking space in front."
       }
     ];
+
+    let currentLang = "both";
+    let lastQuery = "";
 
     const inputEl = document.getElementById("codeInput");
     const searchBtn = document.getElementById("searchBtn");
     const resultArea = document.getElementById("resultArea");
 
+    function escapeHtml(text) {
+      return text.replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
     function findRoute(rawQuery) {
       const q = rawQuery.trim().toUpperCase();
       if (!q) return null;
 
+      // 1. 先比對完整關鍵字或部分包含
+      const byKeyword = ROUTE_DATA.find((item) =>
+        item.keywords.some((kw) => {
+          const k = kw.toUpperCase();
+          return q === k || q.includes(k) || k.includes(q);
+        })
+      );
+      if (byKeyword) return byKeyword;
+
+      // 2. 再比對教室代碼前綴（例如 10312 -> 10, T305 -> T）
       return ROUTE_DATA.find((item) =>
-        item.keywords.some((kw) => q === kw.toUpperCase() || q.includes(kw.toUpperCase()) || kw.toUpperCase().includes(q))
+        item.prefixes.some((p) => q.startsWith(p.toUpperCase()))
       );
     }
 
+    function bilingualBlock(zh, en) {
+      if (currentLang === "zh") return `<div>${zh}</div>`;
+      if (currentLang === "en") return `<div>${en}</div>`;
+      return `<div>${zh}</div><div class="en-text">${en}</div>`;
+    }
+
     function renderResult(query) {
-      const match = findRoute(query);
-      if (!query.trim()) {
-        resultArea.innerHTML = `<div class="empty">請先輸入教室代碼或建築暱稱。</div>`;
+      lastQuery = query;
+      const trimmed = query.trim();
+
+      if (!trimmed) {
+        resultArea.innerHTML = `<div class="empty">請先輸入教室代碼或建築名稱。</div>`;
         return;
       }
 
+      const match = findRoute(trimmed);
       if (!match) {
         resultArea.innerHTML = `
           <div class="empty">
-            找不到「<strong>${query}</strong>」的資料。<br />
-            目前原型收錄：文B201、10312、T102、32205（或白沙大樓、教學大樓、經世館）。
+            找不到「<strong>${escapeHtml(trimmed)}</strong>」的資料。<br />
+            目前收錄進德校區 7 棟：白沙大樓（10***／文B201）、學生活動中心（202／307）、體育館（88***）、語文中心、擷英館／英語系館（13***）、圖書館（55***）、教學大樓／博學樓（T***）。
           </div>`;
         return;
       }
 
-      resultArea.innerHTML = `
-        <div class="badge">${match.campusZh} · ${match.campusEn}</div>
-        <h2 class="building-zh">${match.buildingZh}</h2>
-        <p class="building-en">${match.buildingEn}</p>
+      const campusBadge = currentLang === "en"
+        ? match.campusEn
+        : currentLang === "zh"
+          ? match.campusZh
+          : `${match.campusZh} · ${match.campusEn}`;
 
-        <div class="info-row">
-          <div class="info-label">樓層位置 / Floor</div>
-          <div>${match.floorZh}<br /><span style="color:#6b7280">${match.floorEn}</span></div>
+      const landmarkText = currentLang === "en"
+        ? `Landmark: ${match.landmarkEn}`
+        : currentLang === "zh"
+          ? `關鍵地標：${match.landmarkZh}`
+          : `關鍵地標：${match.landmarkZh} (${match.landmarkEn})`;
+
+      resultArea.innerHTML = `
+        <div class="badges">
+          <span class="badge">${campusBadge}</span>
+          <span class="badge badge-landmark">${landmarkText}</span>
         </div>
 
-        <div class="info-row">
-          <div class="info-label">無障礙步行動線 / Accessible Walking Route</div>
-          <div>${match.routeZh}<br /><br /><span style="color:#6b7280">${match.routeEn}</span></div>
+        ${currentLang !== "en" ? `<h2 class="building-zh">${match.buildingZh}</h2>` : ""}
+        ${currentLang !== "zh" ? `<p class="building-en">${match.buildingEn}</p>` : ""}
+        <p class="aliases">別名／代碼：${match.aliasNote}</p>
+
+        <div class="info-box">
+          <div class="info-label">一般步行動線 / Walking Route</div>
+          ${bilingualBlock(match.routeZh, match.routeEn)}
+        </div>
+
+        <div class="info-box access">
+          <div class="info-label">無障礙動線、設施與現場提醒 / Accessibility &amp; Notes</div>
+          ${bilingualBlock(match.accessZh, match.accessEn)}
         </div>
       `;
     }
@@ -285,6 +486,19 @@
         inputEl.value = code;
         renderResult(code);
       });
+    });
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentLang = btn.dataset.lang;
+        if (lastQuery.trim()) renderResult(lastQuery);
+      });
+    });
+  </script>
+</body>
+</html>
     });
   </script>
 </body>
