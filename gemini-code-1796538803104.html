@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國立彰化師範大學 校內路線百科 | NCUE Campus Route</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --accent-bg: #eff6ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 1.6rem;
+    }
+
+    header p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 12px 14px;
+      font-size: 1.05rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-box button {
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--primary);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .search-box button:hover {
+      background: var(--primary-hover);
+    }
+
+    .examples {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .examples span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .chip {
+      padding: 6px 12px;
+      font-size: 0.92rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      background: var(--accent-bg);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .result-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--accent-bg);
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .building-zh {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .building-en {
+      margin: 2px 0 16px;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .info-row {
+      padding: 12px 0;
+      border-top: 1px solid #eef0f3;
+    }
+
+    .info-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 24px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>彰師大校內路線百科</h1>
+      <p>NCUE Campus Route &amp; Accessibility Guide</p>
+    </header>
+
+    <div class="search-box">
+      <input id="codeInput" type="text" placeholder="輸入教室代碼或建築暱稱（例如：文B201、10312、白沙大樓）" />
+      <button id="searchBtn" type="button">查詢</button>
+    </div>
+
+    <div class="examples">
+      <span>範例快速點選：</span>
+      <button class="chip" type="button" data-code="文B201">文B201</button>
+      <button class="chip" type="button" data-code="10312">10312（白沙大樓）</button>
+      <button class="chip" type="button" data-code="T102">T102（教學大樓）</button>
+      <button class="chip" type="button" data-code="32205">32205（經世館）</button>
+    </div>
+
+    <main id="resultArea" class="result-card">
+      <div class="empty">請輸入教室代碼或點選上方範例開始查詢。</div>
+    </main>
+  </div>
+
+  <script>
+    const ROUTE_DATA = [
+      {
+        keywords: ["文B201", "文學院", "白沙東側"],
+        campusZh: "進德校區",
+        campusEn: "Jinde Campus",
+        buildingZh: "白沙大樓（文學院／東側棟）",
+        buildingEn: "Baisha Building (College of Liberal Arts / East Wing)",
+        floorZh: "B2 樓（地下二樓）",
+        floorEn: "Basement 2 (B2)",
+        routeZh: "由進德校區正門進入後直行至白沙大樓中庭，經無障礙坡道進入一樓大廳，搭乘東側電梯下至 B2 樓，出電梯依指標前往 201 室。",
+        routeEn: "Enter from the Jinde Campus Main Gate, go straight to Baisha Building atrium, use the accessible ramp into 1F lobby, take the East Elevator down to B2, and follow signs to Room 201."
+      },
+      {
+        keywords: ["10312", "10", "白沙大樓", "白沙"],
+        campusZh: "進德校區",
+        campusEn: "Jinde Campus",
+        buildingZh: "白沙大樓",
+        buildingEn: "Baisha Building",
+        floorZh: "3 樓（第 12 號教室）",
+        floorEn: "3rd Floor (Room 12)",
+        routeZh: "從進德校區正門沿平坦人行道直行至白沙大樓正門坡道，進入一樓大廳後搭乘中央無障礙電梯至 3 樓即可抵達。",
+        routeEn: "Walk along the flat sidewalk from the Main Gate to the Baisha Building ramp, enter the 1F lobby, and take the central accessible elevator to 3F."
+      },
+      {
+        keywords: ["T102", "T", "教學大樓"],
+        campusZh: "進德校區",
+        campusEn: "Jinde Campus",
+        buildingZh: "教學大樓",
+        buildingEn: "Teaching Building",
+        floorZh: "1 樓（T102 教室）",
+        floorEn: "1st Floor (Room T102)",
+        routeZh: "由進德校區正門左側人行道直行約 2 分鐘，經無障礙斜坡進入教學大樓一樓走廊，全程免搭電梯即可直達 T102。",
+        routeEn: "From the Main Gate, take the left sidewalk for about 2 minutes, enter via the accessible ramp to 1F corridor, and reach T102 with step-free access."
+      },
+      {
+        keywords: ["32205", "32", "經世館"],
+        campusZh: "寶山校區",
+        campusEn: "Baoshan Campus",
+        buildingZh: "經世館",
+        buildingEn: "Jingshi Hall",
+        floorZh: "2 樓（第 05 號教室）",
+        floorEn: "2nd Floor (Room 05)",
+        routeZh: "抵達寶山校區後沿無障礙人行道前往經世館一樓大門，經入口斜坡進入後搭乘無障礙電梯上 2 樓。",
+        routeEn: "At Baoshan Campus, follow the accessible walkway to Jingshi Hall 1F entrance ramp, then take the accessible elevator to 2F."
+      }
+    ];
+
+    const inputEl = document.getElementById("codeInput");
+    const searchBtn = document.getElementById("searchBtn");
+    const resultArea = document.getElementById("resultArea");
+
+    function findRoute(rawQuery) {
+      const q = rawQuery.trim().toUpperCase();
+      if (!q) return null;
+
+      return ROUTE_DATA.find((item) =>
+        item.keywords.some((kw) => q === kw.toUpperCase() || q.includes(kw.toUpperCase()) || kw.toUpperCase().includes(q))
+      );
+    }
+
+    function renderResult(query) {
+      const match = findRoute(query);
+      if (!query.trim()) {
+        resultArea.innerHTML = `<div class="empty">請先輸入教室代碼或建築暱稱。</div>`;
+        return;
+      }
+
+      if (!match) {
+        resultArea.innerHTML = `
+          <div class="empty">
+            找不到「<strong>${query}</strong>」的資料。<br />
+            目前原型收錄：文B201、10312、T102、32205（或白沙大樓、教學大樓、經世館）。
+          </div>`;
+        return;
+      }
+
+      resultArea.innerHTML = `
+        <div class="badge">${match.campusZh} · ${match.campusEn}</div>
+        <h2 class="building-zh">${match.buildingZh}</h2>
+        <p class="building-en">${match.buildingEn}</p>
+
+        <div class="info-row">
+          <div class="info-label">樓層位置 / Floor</div>
+          <div>${match.floorZh}<br /><span style="color:#6b7280">${match.floorEn}</span></div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">無障礙步行動線 / Accessible Walking Route</div>
+          <div>${match.routeZh}<br /><br /><span style="color:#6b7280">${match.routeEn}</span></div>
+        </div>
+      `;
+    }
+
+    searchBtn.addEventListener("click", () => renderResult(inputEl.value));
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") renderResult(inputEl.value);
+    });
+
+    document.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const code = btn.dataset.code;
+        inputEl.value = code;
+        renderResult(code);
+      });
+    });
+  </script>
+</body>
+</html>
