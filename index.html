@@ -170,9 +170,13 @@
     <div class="examples">
       <span>範例快速點選：</span>
       <button class="chip" type="button" data-code="文B201">文B201</button>
-      <button class="chip" type="button" data-code="10312">10312（白沙大樓）</button>
-      <button class="chip" type="button" data-code="T102">T102（教學大樓）</button>
-      <button class="chip" type="button" data-code="32205">32205（經世館）</button>
+      <button class="chip" type="button" data-code="白沙大樓">白沙大樓</button>
+      <button class="chip" type="button" data-code="王金平綜合中心">王金平綜合中心</button>
+      <button class="chip" type="button" data-code="體育館">體育館</button>
+      <button class="chip" type="button" data-code="語言中心">語言中心</button>
+      <button class="chip" type="button" data-code="英語系館">英語系館</button>
+      <button class="chip" type="button" data-code="圖書館">圖書館</button>
+      <button class="chip" type="button" data-code="教學大樓">教學大樓</button>
     </div>
 
     <main id="resultArea" class="result-card">
@@ -190,8 +194,8 @@
         buildingEn: "Baisha Building (College of Liberal Arts / East Wing)",
         floorZh: "B2 樓（地下二樓）",
         floorEn: "Basement 2 (B2)",
-        routeZh: "由進德校區正門進入後直行至白沙大樓中庭，經無障礙坡道進入一樓大廳，搭乘東側電梯下至 B2 樣，出電梯依指標前往 201 室。",
-        routeEn: "Enter from the Jinde Campus Main Gate, go straight to Baisha Building atrium, use the accessible ramp into 1F lobby, take the East Elevator down to B2, and follow signs to Room 201."
+        routeZh: "從校門口直走進入白沙大樓中庭，經無障礙坡道進入一樓大廳，搭乘東側電梯下至 B2 樓，出電梯依指標前往 201 室。",
+        routeEn: "Walk straight from the Main Gate into Baisha Building atrium, use the accessible ramp into 1F lobby, take the East Elevator down to B2, and follow signs to Room 201."
       },
       {
         keywords: ["10312", "10", "白沙大樓", "白沙"],
@@ -199,10 +203,65 @@
         campusEn: "Jinde Campus",
         buildingZh: "白沙大樓",
         buildingEn: "Baisha Building",
-        floorZh: "3 樓（第 12 號教室）",
-        floorEn: "3rd Floor (Room 12)",
-        routeZh: "從進德校區正門沿平坦人行道直行至白沙大樓正門坡道，進入一樓大廳後搭乘中央無障礙電梯至 3 樓即可抵達。",
-        routeEn: "Walk along the flat sidewalk from the Main Gate to the Baisha Building ramp, enter the 1F lobby, and take the central accessible elevator to 3F."
+        floorZh: "1～5 樓（依教室編號為主，設有電梯）",
+        floorEn: "1F–5F (Refer to room number, elevator available)",
+        routeZh: "從校門口直走就到了；可經無障礙坡道進入一樓大廳，再搭乘中央無障礙電梯前往各樓層。",
+        routeEn: "Walk straight from the Main Gate to reach Baisha Building; use the accessible ramp to enter the 1F lobby and take the central elevator to upper floors."
+      },
+      {
+        keywords: ["王金平綜合中心", "王金平", "綜合中心", "活動中心"],
+        campusZh: "進德校區",
+        campusEn: "Jinde Campus",
+        buildingZh: "王金平綜合中心",
+        buildingEn: "Wang Jin-Pyng Comprehensive Center",
+        floorZh: "依現場指標與活動樓層為準（設有電梯）",
+        floorEn: "Refer to on-site directory (Elevator available)",
+        routeZh: "從校門口直走，經過白沙大樓後左轉即可抵達。",
+        routeEn: "Walk straight from the Main Gate, pass Baisha Building, and turn left."
+      },
+      {
+        keywords: ["體育館", "運動館"],
+        campusZh: "進德校區",
+        campusEn: "Jinde Campus",
+        buildingZh: "體育館",
+        buildingEn: "Gymnasium",
+        floorZh: "1 樓主場館／各樓層看台",
+        floorEn: "1F Main Court / Upper Stands",
+        routeZh: "從校門口直走經過白沙大樓後左轉，看到王金平綜合中心後往右邊小路走到底，右轉即在右手邊。",
+        routeEn: "Walk straight from the Main Gate past Baisha Building and turn left. When you see Wang Jin-Pyng Comprehensive Center, take the path on the right to the end, then turn right; the Gymnasium is on your right."
+      },
+      {
+        keywords: ["語言中心"],
+        campusZh: "進德校區",
+        campusEn: "Jinde Campus",
+        buildingZh: "語言中心",
+        buildingEn: "Language Center",
+        floorZh: "1 樓起（依教室編號為主）",
+        floorEn: "1F and above (Refer to room number)",
+        routeZh: "從校門口前大馬路左轉，看到「ㄚ潭豆花」後右轉，語言中心就在左手邊。",
+        routeEn: "Turn left onto the main road in front of the Main Gate, turn right at A-Tan Tofu Pudding (ㄚ潭豆花), and the Language Center is on your left."
+      },
+      {
+        keywords: ["英語系館", "英語系"],
+        campusZh: "進德校區",
+        campusEn: "Jinde Campus",
+        buildingZh: "英語系館",
+        buildingEn: "Department of English Building",
+        floorZh: "1 樓起（依教室編號為主）",
+        floorEn: "1F and above (Refer to room number)",
+        routeZh: "從校門口直走，經過白沙大樓後往右走即可抵達。",
+        routeEn: "Walk straight from the Main Gate, pass Baisha Building, and turn right."
+      },
+      {
+        keywords: ["圖書館"],
+        campusZh: "進德校區",
+        campusEn: "Jinde Campus",
+        buildingZh: "圖書館",
+        buildingEn: "University Library",
+        floorZh: "1 樓大廳起（設有電梯）",
+        floorEn: "1F Lobby and above (Elevator available)",
+        routeZh: "從校門口直走，經過白沙大樓後往右直走即可抵達。",
+        routeEn: "Walk straight from the Main Gate, pass Baisha Building, and go straight toward the right."
       },
       {
         keywords: ["T102", "T", "教學大樓"],
@@ -210,21 +269,10 @@
         campusEn: "Jinde Campus",
         buildingZh: "教學大樓",
         buildingEn: "Teaching Building",
-        floorZh: "1 樓（T102 教室）",
-        floorEn: "1st Floor (Room T102)",
-        routeZh: "由進德校區正門左側人行道直行約 2 分鐘，經無障礙斜坡進入教學大樓一樓走廊，全程免搭電梯即可直達 T102。",
-        routeEn: "From the Main Gate, take the left sidewalk for about 2 minutes, enter via the accessible ramp to 1F corridor, and reach T102 with step-free access."
-      },
-      {
-        keywords: ["32205", "32", "經世館"],
-        campusZh: "寶山校區",
-        campusEn: "Baoshan Campus",
-        buildingZh: "經世館",
-        buildingEn: "Jingshi Hall",
-        floorZh: "2 樓（第 05 號教室）",
-        floorEn: "2nd Floor (Room 05)",
-        routeZh: "抵達寶山校區後沿無障礙人行道前往經世館一樓大門，經入口斜坡進入後搭乘無障礙電梯上 2 樓。",
-        routeEn: "At Baoshan Campus, follow the accessible walkway to Jingshi Hall 1F entrance ramp, then take the accessible elevator to 2F."
+        floorZh: "1 樓起（T 開頭教室，設有電梯）",
+        floorEn: "1F and above (Rooms starting with T, elevator available)",
+        routeZh: "從校門口直走，經過白沙大樓後往右轉再直走即可抵達。",
+        routeEn: "Walk straight from the Main Gate, pass Baisha Building, turn right, and continue straight."
       }
     ];
 
@@ -252,7 +300,7 @@
         resultArea.innerHTML = `
           <div class="empty">
             找不到「<strong>${query}</strong>」的資料。<br />
-            目前原型收錄：文B201、10312、T102、32205（或白沙大樓、教學大樓、經世館）。
+            目前原型收錄：文B201、白沙大樓、王金平綜合中心、體育館、語言中心、英語系館、圖書館、教學大樓。
           </div>`;
         return;
       }
